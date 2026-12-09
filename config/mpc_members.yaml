@@ -1,0 +1,216 @@
+# Manually curated roles. Interval endpoints are first and last recorded votes.
+# Current roles are open-ended. Broadbent became deputy governor on 1 July 2014.
+# Sources: Bank of England MPC voting history, committee biographies and 2014 Annual Report.
+sources:
+- https://www.bankofengland.co.uk/monetary-policy
+- https://www.bankofengland.co.uk/about/people/monetary-policy-committee
+- https://www.bankofengland.co.uk/-/media/boe/files/annual-report/2014/boe-2014.pdf
+- https://mpra.ub.uni-muenchen.de/9100/1/MPCdissent_mimeo.pdf
+members:
+  Andrew Bailey:
+  - role: internal
+    from: '2020-03-19'
+    to: '9999-12-31'
+  Sarah Breeden:
+  - role: internal
+    from: '2023-11-02'
+    to: '9999-12-31'
+  Swati Dhingra:
+  - role: external
+    from: '2022-09-22'
+    to: '9999-12-31'
+  Megan Greene:
+  - role: external
+    from: '2023-08-03'
+    to: '9999-12-31'
+  Clare Lombardelli:
+  - role: internal
+    from: '2024-08-01'
+    to: '9999-12-31'
+  Catherine L Mann:
+  - role: external
+    from: '2021-09-23'
+    to: '9999-12-31'
+  Huw Pill:
+  - role: internal
+    from: '2021-09-23'
+    to: '9999-12-31'
+  Dave Ramsden:
+  - role: internal
+    from: '2017-09-14'
+    to: '9999-12-31'
+  Alan Taylor:
+  - role: external
+    from: '2024-09-19'
+    to: '9999-12-31'
+  Christopher Allsopp:
+  - role: external
+    from: '2000-06-07'
+    to: '2003-05-08'
+  Kate Barker:
+  - role: external
+    from: '2001-06-06'
+    to: '2010-05-10'
+  Charles Bean:
+  - role: internal
+    from: '2000-10-05'
+    to: '2014-06-05'
+  Marian Bell:
+  - role: external
+    from: '2002-07-04'
+    to: '2005-06-09'
+  Tim Besley:
+  - role: external
+    from: '2006-09-07'
+    to: '2009-08-06'
+  David Blanchflower:
+  - role: external
+    from: '2006-06-08'
+    to: '2009-05-07'
+  Ben Broadbent:
+  - role: external
+    from: '2011-06-09'
+    to: '2014-06-30'
+  - role: internal
+    from: '2014-07-01'
+    to: '2024-06-20'
+  Alan Budd:
+  - role: external
+    from: '1997-12-04'
+    to: '1999-05-06'
+  Willem Buiter:
+  - role: external
+    from: '1997-06-06'
+    to: '2000-05-04'
+  Mark Carney:
+  - role: internal
+    from: '2013-07-04'
+    to: '2020-03-11'
+  David Clementi:
+  - role: internal
+    from: '1997-09-11'
+    to: '2002-08-01'
+  Jon Cunliffe:
+  - role: internal
+    from: '2013-11-07'
+    to: '2023-09-21'
+  Spencer Dale:
+  - role: internal
+    from: '2008-07-10'
+    to: '2014-05-08'
+  Howard Davies:
+  - role: internal
+    from: '1997-06-06'
+    to: '1997-07-10'
+  Paul Fisher:
+  - role: internal
+    from: '2009-03-05'
+    to: '2014-07-10'
+  Kristin Forbes:
+  - role: external
+    from: '2014-07-10'
+    to: '2017-06-15'
+  Eddie George:
+  - role: internal
+    from: '1997-06-06'
+    to: '2003-06-05'
+  John Gieve:
+  - role: internal
+    from: '2006-02-09'
+    to: '2009-02-05'
+  Charles Goodhart:
+  - role: external
+    from: '1997-06-06'
+    to: '2000-05-04'
+  Andrew Haldane:
+  - role: internal
+    from: '2014-06-05'
+    to: '2021-06-24'
+  Jonathan Haskel:
+  - role: external
+    from: '2018-09-13'
+    to: '2024-08-01'
+  Charlotte Hogg:
+  - role: internal
+    from: '2017-03-16'
+    to: '2017-03-16'
+  DeAnne Julius:
+  - role: external
+    from: '1997-09-11'
+    to: '2001-05-10'
+  Mervyn King:
+  - role: internal
+    from: '1997-06-06'
+    to: '2013-06-06'
+  Richard Lambert:
+  - role: external
+    from: '2003-06-05'
+    to: '2006-03-09'
+  Andrew Large:
+  - role: internal
+    from: '2002-10-10'
+    to: '2006-01-12'
+  Rachel Lomax:
+  - role: internal
+    from: '2003-07-10'
+    to: '2008-06-05'
+  Ian McCafferty:
+  - role: external
+    from: '2012-09-06'
+    to: '2018-08-02'
+  David Miles:
+  - role: external
+    from: '2009-06-04'
+    to: '2015-08-06'
+  Stephen Nickell:
+  - role: external
+    from: '2000-06-07'
+    to: '2006-05-04'
+  Ian Plenderleith:
+  - role: internal
+    from: '1997-06-06'
+    to: '2002-05-09'
+  Adam Posen:
+  - role: external
+    from: '2009-09-10'
+    to: '2012-08-02'
+  Michael Saunders:
+  - role: external
+    from: '2016-09-15'
+    to: '2022-08-04'
+  Andrew Sentance:
+  - role: external
+    from: '2006-10-05'
+    to: '2011-05-05'
+  Nemat Shafik:
+  - role: internal
+    from: '2014-08-07'
+    to: '2017-02-02'
+  Silvana Tenreyro:
+  - role: external
+    from: '2017-08-03'
+    to: '2023-06-22'
+  Paul Tucker:
+  - role: internal
+    from: '2002-06-06'
+    to: '2013-10-09'
+  John Vickers:
+  - role: internal
+    from: '1998-06-04'
+    to: '2000-09-07'
+  Gertjan Vlieghe:
+  - role: external
+    from: '2015-09-10'
+    to: '2021-08-05'
+  Sushil Wadhwani:
+  - role: external
+    from: '1999-06-10'
+    to: '2002-05-09'
+  David Walton:
+  - role: external
+    from: '2005-07-07'
+    to: '2006-06-08'
+  Martin Weale:
+  - role: external
+    from: '2010-08-05'
+    to: '2016-08-04'

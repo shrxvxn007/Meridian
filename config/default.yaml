@@ -1,0 +1,87 @@
+start: '2000-01-01'
+end: null
+train_end: '2014-12-31'
+seed: 2207
+macro:
+  window: 120
+  min_obs: 36
+  hac_lags: 6
+  inflation_target: 2.0
+  real_neutral: 0.5
+  phi_pi: 0.5
+  phi_y: 0.5
+  balanced_phi_y: 1.0
+  okun: 2.0
+  uk_gap: okun
+  hp_monthly: 129600
+  hp_quarterly: 1600
+  elb_handling: exclude
+  floor_uk: 0.1
+  floor_us: 0.0
+  elb_band_bp: 25
+  var_lags: 2
+  horizon: 24
+  report_horizons: [3, 6, 12, 24]
+  uk_cpi_lag: 1
+  uk_labour_lag: 3
+  uk_quarterly_lag: 3
+  us_monthly_lag: 1
+  quarterly_lag: 2
+curves:
+  grid: [0.5, 1, 2, 3, 4, 5, 7, 10, 15, 20, 25, 30]
+  pca_uk: [1, 2, 3, 5, 7, 10, 15, 20, 30]
+  pca_us: [1, 2, 3, 5, 7, 10, 20, 30]
+  pca_window: 504
+  lambda1: [0.25, 5.0]
+  lambda2: [5.0, 30.0]
+  lambda_gap: 0.5
+  grid_steps: 5
+  weights: equal
+  warm_ratio: 1.5
+  flag_rmse_bp: 5.0
+  gsw_step_months: 3
+rv:
+  z_window: 252
+  entry_z: 2.0
+  exit_z: 0.5
+  max_hold: 60
+  carry_months: 1
+  coupon_frequency: 2
+  trading_days: 252
+  days_per_year: 365.25
+  gap_entry_bp: 25
+  steepener_hedge: dv01
+  costs_uk: [0.2, 0.4]
+  costs_us: [0.1, 0.2]
+  cost_boundary: 10
+  cost_multipliers: [0, 1, 2, 4]
+  random_draws: 1000
+  subperiods:
+    pre_2020: [null, '2019-12-31']
+    pandemic: ['2020-01-01', '2021-12-31']
+    hiking: ['2022-01-01', '2023-12-31']
+    since_2024: ['2024-01-01', null]
+events:
+  horizons: [6, 12, 24]
+  min_train: 36
+  probit_ridge: 0.0001
+  decision_step_bp: 25
+  simultaneous_from: '2015-08-06'
+  crisis_split: '2008-01-01'
+  max_close_age_days: 7
+  emergencies: ['2001-09-18', '2008-10-08', '2020-03-11', '2020-03-19']
+sources:
+  uk_rates: [boe, uk_rates.csv, 'https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom=01/Jan/1980&Dateto=now&SeriesCodes=IUDBEDR,IUDSOIA&CSVF=TN&UsingCodes=Y']
+  gilt: [boe, glcnominalddata.zip, 'https://www.bankofengland.co.uk/-/media/boe/files/statistics/yield-curves/glcnominalddata.zip']
+  ois: [boe, oisddata.zip, 'https://www.bankofengland.co.uk/-/media/boe/files/statistics/yield-curves/oisddata.zip']
+  current: [boe, latest-yield-curve-data.zip, 'https://www.bankofengland.co.uk/-/media/boe/files/statistics/yield-curves/latest-yield-curve-data.zip']
+  votes: [boe, mpcvoting.xlsx, 'https://www.bankofengland.co.uk/-/media/boe/files/monetary-policy-summary-and-minutes/mpcvoting.xlsx']
+  cpi: [ons, D7G7.csv, 'https://www.ons.gov.uk/generator?format=csv&uri=/economy/inflationandpriceindices/timeseries/d7g7/mm23']
+  unemployment: [ons, MGSX.csv, 'https://www.ons.gov.uk/generator?format=csv&uri=/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms']
+  gdp: [ons, ABMI.csv, 'https://www.ons.gov.uk/generator?format=csv&uri=/economy/grossdomesticproductgdp/timeseries/abmi/qna']
+  gsw: [fed, feds200628.csv, 'https://www.federalreserve.gov/data/yield-curve-tables/feds200628.csv']
+  us_rates: [fred, us_rates.zip, 'https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFF,DFEDTARU,DFEDTARL,DFEDTAR,SOFR']
+  us_treasuries: [fred, us_treasuries.csv, 'https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS3MO,DGS6MO,DGS1,DGS2,DGS3,DGS5,DGS7,DGS10,DGS20,DGS30']
+  us_monthly: [fred, us_monthly.csv, 'https://fred.stlouisfed.org/graph/fredgraph.csv?id=PCEPILFE,CPIAUCSL,UNRATE']
+  us_quarterly: [fred, us_quarterly.csv, 'https://fred.stlouisfed.org/graph/fredgraph.csv?id=GDPC1,GDPPOT,NROU']
+  shadow: [fed, WuXiaShadowRate.xlsx, 'https://www.atlantafed.org/-/media/Project/Atlanta/FRBA/Documents/research-and-data/data/wu-xia-shadow-federal-funds-rate/WuXiaShadowRate.xlsx']

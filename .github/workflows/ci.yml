@@ -1,0 +1,19 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -e '.[dev]'
+      - run: ruff check .
+      - run: mypy
+      - run: pytest --cov --cov-fail-under=85
+      - name: Check coverage of each modelling package
+        run: |
+          for package in macro curves rv events; do
+            python -m coverage report --include="*/meridian/$package/*" --fail-under=85
+          done
