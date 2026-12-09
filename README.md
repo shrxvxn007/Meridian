@@ -1,6 +1,20 @@
 # Meridian
 
+[![CI](https://github.com/shrxvxn007/Meridian/actions/workflows/ci.yml/badge.svg)](https://github.com/shrxvxn007/Meridian/actions/workflows/ci.yml)
+
 Meridian links UK and US monetary-policy models to daily yield curves. It estimates smoothed Taylor rules, compares their forecast paths with market pricing, tests rates relative-value strategies and measures how Bank of England voting splits relate to SONIA yields.
+
+Everything runs on public data with no credentials: Bank of England yield-curve archives and Bank Rate votes, Federal Reserve H.15 rates and GSW Treasury parameters, and FRED macro series. Every input is cached with its URL, retrieval time and SHA-256 checksum, so a run is reproducible from the manifest.
+
+## Scope
+
+- **Policy rules** — rolling reduced-form estimation of a Taylor rule with a smoothing term, converted to structural coefficients with delta-method standard errors, alongside fixed Taylor and balanced-approach benchmarks.
+- **Policy paths** — VAR forecasts of inflation and the output gap iterated through the estimated rule, then compared with SONIA forwards (UK) and a Treasury-forward proxy from published GSW parameters (US).
+- **Curves** — daily Nelson–Siegel–Svensson fits validated against the Fed's published parameters, plus rolling principal components of yield changes.
+- **Relative value** — fixed-weight and PCA-hedged 2s5s10s butterflies and a policy-gap steepener, with roll-down, carry, financing, transaction costs and matched random-entry baselines.
+- **MPC votes** — event-study regressions of OIS changes on the hawkish-minus-dovish vote split, and paired expanding-window ordered probits scored out of sample.
+
+The configuration fixes every modelling and portfolio choice before evaluation. Points in time are enforced: at each date a model sees only information available under a stated release lag, and future realised data are attached only to score a forecast.
 
 ## Results
 
@@ -16,9 +30,15 @@ In the UK test period, net Sharpe was **-0.34** for the fixed 2s5s10s butterfly 
 
 <!-- meridian-headlines:end -->
 
-The [latest research report](reports/latest/summary.md) contains sample sizes, signed results, uncertainty, paired forecast scores, cost sensitivity, benchmark timings and data limitations. The corresponding dated folder includes PNG figures, full-precision CSV tables and the run settings.
+The results block above is written by `meridian report`. The [latest research report](reports/latest/summary.md) contains sample sizes, signed results, uncertainty, paired forecast scores, cost sensitivity, benchmark timings and data limitations. The corresponding dated folder includes PNG figures, full-precision CSV tables and the run settings.
 
-## Run
+Negative relative-value results are reported as found. The strategies are specified before the test period, and the report separates train from test.
+
+## Requirements
+
+Python 3.11 or newer. The pinned dependencies are in [pyproject.toml](pyproject.toml); `ruff` is pinned because its default rule set changes between releases.
+
+## Install and run
 
 Use Python 3.11 or newer from the project directory.
 
@@ -48,6 +68,21 @@ On Windows activate the environment with `.venv\Scripts\activate`. The public se
 
 Each stage rebuilds missing or stale prerequisites. Adjust [the settings](config/default.yaml) before running. For a separate experiment, use `meridian all --root PATH --config PATH/TO/settings.yaml`. Keep the member-role file beside the settings file. The training cutoff, feature windows, holds, costs and random seed are explicit. See [model definitions](docs/METHODS.md).
 
+## Project layout
+
+```
+src/meridian/
+  macro/    output and unemployment gaps, policy rules, VAR policy paths
+  curves/   NSS fitting, principal components, carry and roll-down
+  rv/       signals, structures, transaction costs, cost-aware backtests
+  events/   MPC vote splits, event-study regressions, ordered probit forecasts
+  data/     source loaders, checksummed cache, validation, stage orchestration
+  report/   Markdown report, figures and full-precision tables
+config/     default.yaml and the MPC member-role file
+docs/       model definitions and the source catalogue
+tests/      frozen source extracts and synthetic-data tests
+```
+
 ## Verify
 
 ```bash
@@ -56,6 +91,14 @@ mypy
 pytest --cov --cov-report=term-missing --cov-report=json:data/validation/coverage.json --junitxml=data/validation/junit.xml --cov-fail-under=85
 ```
 
-Tests use synthetic datasets and small frozen extracts of official files. Run `meridian report` after verification to include the local test timing and coverage in the report.
+Tests use synthetic datasets and small frozen extracts of official files. CI runs the same three commands on every push, and also checks that coverage stays above 85% in each modelling package. Run `meridian report` after verification to include the local test timing and coverage in the report.
 
 The downloadable project includes the processed Parquet tables and the raw input checksums. Each dated report includes a settings file with its end date fixed. To regenerate that report from the included data, run `meridian report --config reports/YYYY-MM-DD/default.yaml` from the extracted project directory, substituting the date of the report.
+
+## Data and limitations
+
+The public series are subject to revision, and release schedules have changed historically, so the walk-forward tests establish temporal ordering within this dataset rather than exact real-time replication. The US market path is a Treasury-forward proxy that contains term premia. The UK and US relative-value structures are constant-maturity DV01 approximations rather than executable bonds or swaps. See [docs/DATA_NOTES.md](docs/DATA_NOTES.md) for source coverage, retrieval dates and known gaps.
+
+## License
+
+Released under the [MIT License](LICENSE).
