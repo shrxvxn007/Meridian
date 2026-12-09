@@ -1,6 +1,7 @@
 import numpy as np
 import pandas as pd
-from meridian.rv.structures import fly_weights, fixed_fly, steepener
+
+from meridian.rv.structures import fixed_fly, fly_weights, steepener
 
 
 def test_pca_fly_neutral():

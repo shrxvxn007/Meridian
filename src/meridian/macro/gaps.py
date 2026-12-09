@@ -2,6 +2,7 @@
 
 import numpy as np
 import pandas as pd
+
 from meridian.config import Macro
 
 
@@ -51,11 +52,11 @@ def uk_macro(
             100 * (log_gdp - one_sided_hp(log_gdp, cfg.hp_quarterly)), d, cfg.uk_quarterly_lag
         )
     return pd.DataFrame(
-        dict(
-            policy_rate=policy,
-            inflation=available(cpi, d, cfg.uk_cpi_lag),
-            unemployment=u,
-            u_star=star,
-            gap=gap,
-        )
+        {
+            "policy_rate": policy,
+            "inflation": available(cpi, d, cfg.uk_cpi_lag),
+            "unemployment": u,
+            "u_star": star,
+            "gap": gap,
+        }
     ).rename_axis("date")

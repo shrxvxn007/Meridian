@@ -2,8 +2,9 @@
 
 import numpy as np
 import pandas as pd
-from meridian.config import Macro
 import statsmodels.api as sm
+
+from meridian.config import Macro
 
 
 def target(
@@ -44,7 +45,7 @@ def design(data: pd.DataFrame, cfg: Macro, country: str) -> pd.DataFrame:
     if shadow:
         y = y.mask(floor, data["shadow"])
     pi = data["core_inflation" if country == "us" else "inflation"]
-    frame = pd.DataFrame(dict(y=y, const=1.0, lag=y.shift(), pi=pi, gap=data.gap))
+    frame = pd.DataFrame({"y": y, "const": 1.0, "lag": y.shift(), "pi": pi, "gap": data.gap})
     if not shadow:
         frame.loc[floor, "y"] = np.nan
     return frame

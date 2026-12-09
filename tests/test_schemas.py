@@ -1,7 +1,9 @@
-from dataclasses import replace
 import shutil
+from dataclasses import replace
+
 import pandas as pd
 import pytest
+
 from meridian.data import boe
 from meridian.data.build import build, load
 from meridian.data.cache import fetch

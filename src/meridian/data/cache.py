@@ -1,17 +1,18 @@
 """Checksum-verified downloads and imports. A manifest always points to complete files."""
 
-from collections.abc import Iterator
-from contextlib import contextmanager
-from datetime import datetime, timezone
 import hashlib
 import json
 import os
-from pathlib import Path
 import shutil
 import tempfile
+from collections.abc import Iterator
+from contextlib import contextmanager
+from datetime import UTC, datetime
+from pathlib import Path
 from zipfile import is_zipfile
 
 import requests
+
 from meridian.config import Config, Source
 
 
@@ -124,7 +125,7 @@ def get(raw: Path, key: str, source: Source, refresh: bool = False) -> Path:
                 or (name.endswith((".zip", ".xlsx")) and not csv_rates and not is_zipfile(tmp))
             ):
                 raise ValueError(f"Invalid payload from {url}. Place the official file at {manual}.")
-            now = datetime.now(timezone.utc)
+            now = datetime.now(UTC)
             ext = ".csv" if csv_rates else Path(name).suffix
             stem = Path(name).stem
             checksum = digest(tmp)

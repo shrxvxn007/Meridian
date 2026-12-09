@@ -1,9 +1,11 @@
 """Walk-forward DV01-space accounting, including both portfolio boundary costs."""
 
 from typing import Any
+
 import numpy as np
-from numpy.typing import NDArray
 import pandas as pd
+from numpy.typing import NDArray
+
 from meridian.rv.signals import hold_weights
 
 Array = NDArray[np.float64]
@@ -82,18 +84,18 @@ def metrics(book: pd.DataFrame, year: int) -> dict[str, Any]:
     for group in groups:
         starts, ends = episodes(group.side.to_numpy(dtype=float))
         holds.extend((ends - starts).tolist())
-    out = dict(
-        days=len(pnl),
-        trades=len(holds),
-        annual_mean=mean,
-        vol=vol,
-        sharpe=mean / vol if vol > 0 else np.nan,
-        hit_rate=float((pnl[book.side != 0] > 0).mean()),
-        avg_hold=float(np.mean(holds)) if holds else np.nan,
-        max_dd=dd,
-        calmar=mean / dd if dd > 0 else np.nan,
-        turnover=float(book.turnover.sum()),
-    )
+    out = {
+        "days": len(pnl),
+        "trades": len(holds),
+        "annual_mean": mean,
+        "vol": vol,
+        "sharpe": mean / vol if vol > 0 else np.nan,
+        "hit_rate": float((pnl[book.side != 0] > 0).mean()),
+        "avg_hold": float(np.mean(holds)) if holds else np.nan,
+        "max_dd": dd,
+        "calmar": mean / dd if dd > 0 else np.nan,
+        "turnover": float(book.turnover.sum()),
+    }
     return out | {name: float(book[name].sum()) for name in ["yield", "carry", "roll", "costs"]}
 
 

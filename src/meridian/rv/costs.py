@@ -1,6 +1,7 @@
 """One-way transaction costs in bp per unit absolute traded DV01."""
 
 from collections.abc import Sequence
+
 import numpy as np
 from numpy.typing import NDArray
 

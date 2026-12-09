@@ -1,9 +1,11 @@
 from dataclasses import replace
 from pathlib import Path
+
 import numpy as np
 import pandas as pd
 import pytest
 import yaml
+
 from meridian.events import event_study as es
 from meridian.events.mpc_votes import parse
 

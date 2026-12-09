@@ -1,8 +1,8 @@
 """Covariance PCA of daily percentage-point yield changes; scores are in bp."""
 
 import numpy as np
-from numpy.typing import NDArray
 import pandas as pd
+from numpy.typing import NDArray
 
 Array = NDArray[np.float64]
 

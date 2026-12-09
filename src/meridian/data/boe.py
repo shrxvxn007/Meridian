@@ -5,8 +5,9 @@ from datetime import date
 from io import BytesIO
 from pathlib import Path
 from zipfile import ZipFile
-from openpyxl import load_workbook
+
 import pandas as pd
+from openpyxl import load_workbook
 
 KEY = ["date", "maturity_years", "curve"]
 
@@ -72,7 +73,7 @@ def curve_archive(path: Path, start: pd.Timestamp, end: pd.Timestamp) -> pd.Data
             family = "ois" if "ois" in name.lower() else "nominal" if "nominal" in name.lower() else None
             if not family or not name.lower().endswith(".xlsx") or "/__MACOSX/" in "/" + name:
                 continue
-            years = re.search(r"(\d{4}) to (\d{4}|present)", name, re.I)
+            years = re.search(r"(\d{4}) to (\d{4}|present)", name, re.IGNORECASE)
             if years and (int(years[1]) > end.year or years[2].isdigit() and int(years[2]) < start.year):
                 continue
             frames.extend(parse_book(archive.read(name), family, start, end))

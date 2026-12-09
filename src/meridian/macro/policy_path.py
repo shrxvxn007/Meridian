@@ -2,9 +2,10 @@
 
 import numpy as np
 import pandas as pd
-from meridian.config import Macro
 import statsmodels.api as sm
 from statsmodels.tsa.api import VAR
+
+from meridian.config import Macro
 from meridian.macro.taylor import target
 
 

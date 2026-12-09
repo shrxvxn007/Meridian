@@ -1,10 +1,12 @@
 """Profiled NSS fits to continuously compounded zero yields (%, maturity in years)."""
 
 from dataclasses import dataclass
+
 import numpy as np
+import pandas as pd
 from numpy.typing import NDArray
 from scipy.optimize import minimize
-import pandas as pd
+
 from meridian.config import Curves
 
 Array = NDArray[np.float64]

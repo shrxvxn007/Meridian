@@ -2,9 +2,10 @@
 
 from datetime import date
 from pathlib import Path
+
 import numpy as np
-from openpyxl import load_workbook
 import pandas as pd
+from openpyxl import load_workbook
 
 
 def dissents(choices: np.ndarray, decision: float, previous: float) -> dict[str, int]:
@@ -12,15 +13,15 @@ def dissents(choices: np.ndarray, decision: float, previous: float) -> dict[str,
     v = np.round(choices[np.isfinite(choices)], 6)
     d, p = round(decision, 6), round(previous, 6)
     hawks, doves = int((v > d).sum()), int((v < d).sum())
-    return dict(
-        n_members=len(v),
-        votes_for_hike=int((v > p).sum()),
-        votes_for_cut=int((v < p).sum()),
-        votes_for_hold=int((v == p).sum()),
-        dissent_hawkish=hawks,
-        dissent_dovish=doves,
-        split=hawks - doves,
-    )
+    return {
+        "n_members": len(v),
+        "votes_for_hike": int((v > p).sum()),
+        "votes_for_cut": int((v < p).sum()),
+        "votes_for_hold": int((v == p).sum()),
+        "dissent_hawkish": hawks,
+        "dissent_dovish": doves,
+        "split": hawks - doves,
+    }
 
 
 def parse(path: Path, membership: dict | None = None) -> pd.DataFrame:

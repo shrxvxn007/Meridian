@@ -1,9 +1,11 @@
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 import pytest
-from pathlib import Path
-from meridian.config import load_config
 import requests
+
+from meridian.config import load_config
 
 
 @pytest.fixture(autouse=True)
@@ -35,6 +37,6 @@ def simulated_macro():
             0.85 * r[i - 1] + 0.15 * (1 + pi[i] + 0.5 * (pi[i] - 2) + 0.5 * gap[i]) + rng.normal(0, 0.1)
         )
     return pd.DataFrame(
-        dict(policy_rate=r, inflation=pi, gap=gap),
+        {"policy_rate": r, "inflation": pi, "gap": gap},
         index=pd.date_range("1970-01-31", periods=600, freq="ME", name="date"),
     )

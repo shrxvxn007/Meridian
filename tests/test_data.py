@@ -1,8 +1,10 @@
 from dataclasses import replace
+
 import numpy as np
 import pandas as pd
 import pytest
 import requests
+
 from meridian.curves.nss import gsw_parameters, published_yields
 from meridian.data import boe, cache, fed_gsw, fred, ons
 from meridian.macro.taylor import design, estimate, recover, rolling

@@ -1,19 +1,20 @@
 """Render the research report from stored results, retaining adverse and unavailable results."""
 
-from datetime import datetime, timezone
-from collections.abc import Iterable
-from pathlib import Path
-from time import perf_counter
 import json
 import os
 import re
 import shutil
 import tempfile
 import xml.etree.ElementTree as ET
+from collections.abc import Iterable
+from datetime import UTC, datetime
+from pathlib import Path
+from time import perf_counter
 
 import numpy as np
 import pandas as pd
 import yaml
+
 from meridian.config import Config, resource_path
 from meridian.data.build import load
 from meridian.data.cache import read_manifest
@@ -78,7 +79,7 @@ def publish_headlines(cfg: Config, summary: str) -> None:
     if not path.exists():
         return
     source = path.read_text()
-    pattern = re.compile(re.escape(HEADLINES_BEGIN) + ".*?" + re.escape(HEADLINES_END), re.S)
+    pattern = re.compile(re.escape(HEADLINES_BEGIN) + ".*?" + re.escape(HEADLINES_END), re.DOTALL)
     block = pattern.search(summary)
     if block:
         value = pattern.sub(lambda _: block[0], source, count=1)
@@ -134,7 +135,7 @@ def report(
     cfg: Config, stage_times: dict[str, float] | None = None, started: float | None = None
 ) -> Path:
     start_report = perf_counter()
-    stamp = datetime.now(timezone.utc).date().isoformat()
+    stamp = datetime.now(UTC).date().isoformat()
     base = cfg.root / "reports"
     base.mkdir(exist_ok=True)
     destination = base / stamp

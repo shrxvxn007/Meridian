@@ -3,10 +3,12 @@
 import os
 import tempfile
 from pathlib import Path
+
 import pandas as pd
 import yaml
+
 from meridian.config import Config
-from meridian.data import boe, ons, fred, fed_gsw
+from meridian.data import boe, fed_gsw, fred, ons
 from meridian.data.cache import fetch, read_manifest
 from meridian.data.schemas import validate
 from meridian.events.mpc_votes import parse
@@ -48,13 +50,13 @@ def build(cfg: Config, paths: dict[str, Path] | None = None) -> None:
                 else frame.dropna().index
             )
         coverage.append(
-            dict(
-                source=name or key,
-                first=min(dates) if len(dates) else pd.NaT,
-                last=max(dates) if len(dates) else pd.NaT,
-                rows=len(dates),
-                retrieved=manifest[key]["retrieved"][:10],
-            )
+            {
+                "source": name or key,
+                "first": min(dates) if len(dates) else pd.NaT,
+                "last": max(dates) if len(dates) else pd.NaT,
+                "rows": len(dates),
+                "retrieved": manifest[key]["retrieved"][:10],
+            }
         )
 
     def output(name: str, frame: pd.DataFrame) -> None:

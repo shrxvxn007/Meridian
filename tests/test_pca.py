@@ -1,5 +1,6 @@
-import pandas as pd
 import numpy as np
+import pandas as pd
+
 from meridian.curves.pca import components, rolling_pca
 
 

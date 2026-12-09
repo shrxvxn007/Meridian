@@ -1,8 +1,8 @@
 """Signed receive DV01 weights. Positive belly DV01 receives five years."""
 
 import numpy as np
-from numpy.typing import NDArray
 import pandas as pd
+from numpy.typing import NDArray
 
 
 def fly_weights(loadings: pd.DataFrame) -> pd.DataFrame:

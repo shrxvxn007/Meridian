@@ -1,5 +1,6 @@
 import numpy as np
-from meridian.macro.taylor import recover, estimate, design, rolling
+
+from meridian.macro.taylor import design, estimate, recover, rolling
 
 
 def test_recovers_known_parameters(simulated_macro, config):

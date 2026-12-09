@@ -1,6 +1,8 @@
 from dataclasses import replace
+
 import pandas as pd
 import pytest
+
 from meridian import cli
 from meridian.config import load_config, resource_path
 from meridian.data.build import save

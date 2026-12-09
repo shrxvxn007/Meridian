@@ -1,13 +1,14 @@
 """Command-line entry points for the public-data Meridian research pipeline."""
 
 import argparse
-from collections.abc import Sequence
-from datetime import datetime, timezone
 import hashlib
 import json
-from pathlib import Path
 import sys
+from collections.abc import Sequence
+from datetime import UTC, datetime
+from pathlib import Path
 from time import perf_counter
+
 import yaml
 
 from meridian.config import Config, load_config
@@ -15,7 +16,6 @@ from meridian.data import analysis
 from meridian.data.build import build
 from meridian.data.cache import exclusive, fetch, read_manifest, write_json
 from meridian.report.build import report
-
 
 DEPENDENCIES = {
     "build": (),
@@ -109,7 +109,7 @@ def run(cfg: Config, command: str, refresh: bool = False) -> Path | None:
             ]
             state[stage] = {
                 "inputs": signature(stage),
-                "completed": datetime.now(timezone.utc).isoformat(),
+                "completed": datetime.now(UTC).isoformat(),
                 "tables": updated,
             }
             write_json(statefile, state)

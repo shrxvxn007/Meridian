@@ -1,8 +1,10 @@
 """Coordinate model stages. All cross-stage artefacts use the same processed store."""
 
 from time import perf_counter
+
 import numpy as np
 import pandas as pd
+
 from meridian.config import Config
 from meridian.curves import nss, pca
 from meridian.curves.carry import carry_roll
@@ -59,14 +61,14 @@ def curves(cfg: Config) -> None:
             cfg,
             "pca_ref_" + c,
             pd.DataFrame(
-                dict(
-                    component=[1, 2, 3],
-                    share=share,
-                    cumulative=share.cumsum(),
-                    n=len(diff),
-                    first=diff.index.min(),
-                    last=diff.index.max(),
-                )
+                {
+                    "component": [1, 2, 3],
+                    "share": share,
+                    "cumulative": share.cumsum(),
+                    "n": len(diff),
+                    "first": diff.index.min(),
+                    "last": diff.index.max(),
+                }
             ),
         )
         before = perf_counter()
@@ -229,7 +231,7 @@ def backtests(cfg: Config) -> None:
                 )
                 book = pd.concat(books) if books else empty
                 always = pd.concat(always_books) if always_books else empty
-                base = dict(country=c.upper(), strategy=strategy, period=phase)
+                base = {"country": c.upper(), "strategy": strategy, "period": phase}
                 # Draw separately within each contiguous trading block, pool daily P&L moments.
                 percentile, n = backtest.baseline_blocks(
                     random_inputs, costs, pars.random_draws, cfg.seed, pars.trading_days, book

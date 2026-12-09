@@ -1,8 +1,8 @@
 """Close-of-day signals. Exposure becomes effective on the next observed interval."""
 
 import numpy as np
-from numpy.typing import NDArray
 import pandas as pd
+from numpy.typing import NDArray
 
 Array = NDArray[np.float64]
 

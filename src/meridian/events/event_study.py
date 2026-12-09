@@ -2,10 +2,11 @@
 
 import numpy as np
 import pandas as pd
-from meridian.config import Events
 import statsmodels.api as sm
 from scipy.optimize import minimize
 from scipy.special import ndtr, ndtri
+
+from meridian.config import Events
 
 
 def event_panel(
@@ -76,10 +77,13 @@ def reaction(data: pd.DataFrame, horizon: int, features: list[str]) -> list[dict
         len(d) <= len(columns) + 1
         or np.linalg.matrix_rank(np.c_[np.ones(len(d)), d[columns]]) < len(columns) + 1
     ):
-        return [out | dict(term=c, coefficient=np.nan, se=np.nan, p=np.nan) for c in ["const", *columns]]
+        return [
+            out | {"term": c, "coefficient": np.nan, "se": np.nan, "p": np.nan}
+            for c in ["const", *columns]
+        ]
     fit = sm.OLS(d[y], sm.add_constant(d[columns], has_constant="add")).fit(cov_type="HC1")
     return [
-        out | dict(term=c, coefficient=fit.params[c], se=fit.bse[c], p=fit.pvalues[c])
+        out | {"term": c, "coefficient": fit.params[c], "se": fit.bse[c], "p": fit.pvalues[c]}
         for c in fit.params.index
     ]
 
@@ -142,20 +146,20 @@ def predictions(events: pd.DataFrame, cfg: Events) -> pd.DataFrame:
             pair = [np.full(3, np.nan), np.full(3, np.nan)]
         for name, p in zip(["OIS alone", "OIS + split"], pair, strict=True):
             result.append(
-                dict(
-                    meeting_date=d.meeting_date.iloc[i],
-                    next_date=d.next_date.iloc[i],
-                    market_asof=d.market_asof.iloc[i],
-                    training_meetings=len(idx),
-                    status="scored" if np.isfinite(p).all() else "paired fit failed",
-                    model=name,
-                    outcome=y[i],
-                    p_cut=p[0],
-                    p_hold=p[1],
-                    p_hike=p[2],
-                    log_loss=-np.log(max(p[y[i]], 1e-14)),
-                    brier=np.sum((p - np.eye(3)[y[i]]) ** 2),
-                )
+                {
+                    "meeting_date": d.meeting_date.iloc[i],
+                    "next_date": d.next_date.iloc[i],
+                    "market_asof": d.market_asof.iloc[i],
+                    "training_meetings": len(idx),
+                    "status": "scored" if np.isfinite(p).all() else "paired fit failed",
+                    "model": name,
+                    "outcome": y[i],
+                    "p_cut": p[0],
+                    "p_hold": p[1],
+                    "p_hike": p[2],
+                    "log_loss": -np.log(max(p[y[i]], 1e-14)),
+                    "brier": np.sum((p - np.eye(3)[y[i]]) ** 2),
+                }
             )
     return pd.DataFrame(
         result,
@@ -212,13 +216,13 @@ def study(
         for model in ["OIS alone", "OIS + split"]:
             m = p[p.model == model]
             scores.append(
-                dict(
-                    sample=name,
-                    model=model,
-                    n=int(m.log_loss.notna().sum()),
-                    fit_failures=int(m.log_loss.isna().sum()),
-                    log_loss=m.log_loss.mean(),
-                    brier=m.brier.mean(),
-                )
+                {
+                    "sample": name,
+                    "model": model,
+                    "n": int(m.log_loss.notna().sum()),
+                    "fit_failures": int(m.log_loss.isna().sum()),
+                    "log_loss": m.log_loss.mean(),
+                    "brier": m.brier.mean(),
+                }
             )
     return pd.DataFrame(coefficients), pd.DataFrame(scores), pd.concat(forecast_rows, ignore_index=True)

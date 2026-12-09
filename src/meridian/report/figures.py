@@ -4,11 +4,13 @@ from collections.abc import Callable
 from pathlib import Path
 from textwrap import fill
 from typing import Any
-from numpy.typing import NDArray
+
 import matplotlib
+from numpy.typing import NDArray
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+
 from meridian.config import Config
 from meridian.data.build import load
 

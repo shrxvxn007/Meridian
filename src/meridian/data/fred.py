@@ -3,7 +3,9 @@
 from pathlib import Path
 from typing import BinaryIO
 from zipfile import ZipFile, is_zipfile
+
 import pandas as pd
+
 from meridian.config import Macro
 from meridian.macro.gaps import available
 
@@ -38,15 +40,17 @@ def us_macro(rates: pd.DataFrame, m: pd.DataFrame, q: pd.DataFrame, cfg: Macro) 
     star = available(q.NROU, d, cfg.quarterly_lag)
     u = available(m.UNRATE, d, monthly_lag)
     return pd.DataFrame(
-        dict(
-            policy_rate=policy,
-            unemployment=u,
-            u_star=star,
-            unemployment_gap=u - star,
-            inflation=available(100 * m.CPIAUCSL.pct_change(12, fill_method=None), d, monthly_lag),
-            core_inflation=available(100 * m.PCEPILFE.pct_change(12, fill_method=None), d, monthly_lag),
-            gap=available(100 * (q.GDPC1 - q.GDPPOT) / q.GDPPOT, d, cfg.quarterly_lag),
-        )
+        {
+            "policy_rate": policy,
+            "unemployment": u,
+            "u_star": star,
+            "unemployment_gap": u - star,
+            "inflation": available(100 * m.CPIAUCSL.pct_change(12, fill_method=None), d, monthly_lag),
+            "core_inflation": available(
+                100 * m.PCEPILFE.pct_change(12, fill_method=None), d, monthly_lag
+            ),
+            "gap": available(100 * (q.GDPC1 - q.GDPPOT) / q.GDPPOT, d, cfg.quarterly_lag),
+        }
     ).rename_axis("date")
 
 

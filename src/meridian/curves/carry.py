@@ -1,8 +1,8 @@
 """Par-bond carry and roll-down in bp per unit of receive DV01."""
 
 import numpy as np
-from numpy.typing import NDArray
 import pandas as pd
+from numpy.typing import NDArray
 
 Array = NDArray[np.float64]
 

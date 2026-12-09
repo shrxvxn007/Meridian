@@ -1,6 +1,7 @@
 """Published GSW parameters in years and continuously compounded yields in percent."""
 
 from pathlib import Path
+
 import pandas as pd
 
 
